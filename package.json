@@ -1,0 +1,28 @@
+{
+  "name": "@trinity/t27-ui-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "T27 UI Kit — design system specs (SSOT), generated widgets, live story viewer.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5173",
+    "generate": "node scripts/widget-pages-from-spec.mjs",
+    "generate:check": "node scripts/widget-pages-from-spec.mjs --check",
+    "test": "node --test scripts/",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
