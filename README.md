@@ -36,6 +36,12 @@ npm run typecheck
    built yet, say so explicitly (`t27b test: NOT RUN (no build)`) instead of
    claiming a pass.
 
+## Used by `t27-apps-factory`
+
+Interactive controls (`controls.css`, tokens, marks, letter outlines) are consumed unchanged by [`Trinity-S-AI-DNA/t27-apps-factory`](https://github.com/Trinity-S-AI-DNA/t27-apps-factory) (`specs/factory_core.t27`).
+
+Related repos: [`t27`](https://github.com/Trinity-S-AI-DNA/t27) · [`t27-particle-emitter`](https://github.com/Trinity-S-AI-DNA/t27-particle-emitter) · [`t27-ecsm-core`](https://github.com/Trinity-S-AI-DNA/t27-ecsm-core) · [`t27-agents-harness`](https://github.com/Trinity-S-AI-DNA/t27-agents-harness) · [`t27os-ladder`](https://github.com/Trinity-S-AI-DNA/t27os-ladder)
+
 ## License
 
 Apache-2.0. See `LICENSE`.
