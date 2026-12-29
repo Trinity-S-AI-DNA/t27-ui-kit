@@ -1,0 +1,11 @@
+pre-push:
+  parallel: true
+  commands:
+    - run: |
+        BRANCH=$(git rev-parse --abbrev-ref HEAD)
+        if [[ "$BRANCH" =~ ^wip/ ]]; then
+          echo "SKIP: pre-push gates skipped for wip branch: $BRANCH"
+          exit 0
+        fi
+      skip:
+        - ref: wip/*

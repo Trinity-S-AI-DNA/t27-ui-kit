@@ -67,6 +67,20 @@ const ROW: CSSProperties = {
   borderBottom: HAIR,
   minHeight: 32,
 }
+/**
+ * Compact row — the same calm row without the tall padding, for hosts that put
+ * the agent kit inside a narrow column (the chat footer is ~320px wide). A full
+ * ROW there wraps the status text onto three lines and pushes the log out of
+ * the panel, so the compact form keeps the hairline but drops the padding.
+ */
+const ROW_COMPACT: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 6,
+  padding: '2px 0',
+  borderBottom: HAIR,
+  minHeight: 0,
+}
 const MONO = KIT.mono
 
 /** dsh StateDot semantic, Kit-colored: metal=ongoing, dust=done; warn/error keep their
@@ -287,11 +301,17 @@ export function AgToolCallRow({ phase, tool, summary, meta, children, defaultOpe
 }
 
 /** agent_status — the one line saying what the agent is doing now (Hermes law). */
-export function AgStatusLine({ action, elapsed }: { action: string; elapsed?: string }) {
+export function AgStatusLine({ action, elapsed, compact }: { action: string; elapsed?: string; compact?: boolean }) {
   return (
-    <div style={ROW} data-testid="agent-status">
-      <AgShimmer text={action} />
-      {elapsed && <span style={{ marginLeft: 'auto', fontFamily: MONO, fontSize: 11, color: KIT.muted }}>{elapsed}</span>}
+    <div style={compact ? { ...ROW_COMPACT, minWidth: 0 } : ROW} data-testid="agent-status">
+      {compact ? (
+        <span style={{ flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <AgShimmer text={action} />
+        </span>
+      ) : (
+        <AgShimmer text={action} />
+      )}
+      {elapsed && <span style={{ marginLeft: 'auto', flex: 'none', fontFamily: MONO, fontSize: 11, color: KIT.muted }}>{elapsed}</span>}
     </div>
   )
 }
